@@ -1,50 +1,94 @@
-# 🕹️ Mi Proyecto de Práctica: Jugando con la API de RAWG en JS
+# Buscador de videojuegos — consumo de la API de RAWG
 
-¡Buenas! Este es un proyecto que armé en JavaScript para aprender a conectar una API real (la de RAWG, que tiene una base de datos gigante de videojuegos) y hacer que las cosas se muestren en la página web de forma dinámica sin que se rompa todo. El objetivo era meterle mano al código asíncrono y ver cómo filtrar datos de verdad.
+Página web en **JavaScript** que consulta la API REST de [RAWG](https://rawg.io/apidocs), una base de datos de videojuegos, y muestra los resultados de forma dinámica sin recargar la página. Busca por ID o nombre, por rango de fechas de lanzamiento y por puntuación de Metacritic, y controla los errores de la API y del usuario.
 
-## 🚀 Lo que hace la página (Mis módulos)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Fetch API](https://img.shields.io/badge/Fetch-async%2Fawait-0A7EA4?style=flat-square)
+![RAWG API](https://img.shields.io/badge/API-RAWG-202020?style=flat-square)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![Último commit](https://img.shields.io/github/last-commit/Eidan210/Control-De-Apis-JS?style=flat-square&label=último%20commit)
 
-Metí tres formas diferentes de buscar juegos usando los parámetros de la API:
+![Búsqueda de juegos por rango de fechas](docs/busqueda-fechas.webp)
 
-1. **Buscar por ID o Nombre (`consultarId`)**
-   - Le metes el número de ID del juego o su nombre de URL (slug) y te trae todo el detalle.
-   - Te muestra el título, cuándo salió y la descripción completa que tiene guardada.
+## El problema
 
-2. **Buscar por Rango de Fechas (`consultarFechaReleased`)**
-   - Usé el filtro `dates` de la API. Le pasas una fecha de inicio y una de fin, y te saca la lista de todos los juegos que se estrenaron en ese tiempo.
+Mostrar datos de un servicio externo en una página exige esperar respuestas asíncronas, transformar JSON en HTML y no romperse cuando algo falla: falta la API key, un campo está vacío, un ID no existe o un dato no viene en la respuesta. Este proyecto practica todo eso contra una API real.
 
-3. **Filtrar por Rating exacto (`consultarRating`)**
-   - Averigue un truco raro pasando el mismo puntaje dos veces (`metacritic=85,85`) para obligar a la API a darme solo los juegos que tengan exactamente esa nota en Metacritic. ¡Y funcionó!
+## Tecnologías
+
+| Tecnología | Para qué se usa |
+| :--- | :--- |
+| **JavaScript (ES6+)** | `fetch` con `async`/`await`, `try`/`catch`, template literals y `map().join("")` para pintar resultados. |
+| **API REST de RAWG** | Endpoints `/api/games/{id o slug}` y `/api/games` con los filtros `dates` y `metacritic`. |
+| **HTML5 y CSS3** | Formulario con tres buscadores y una zona de resultados. |
+
+## Funciones clave
+
+- **Buscar por ID o slug** (`consultarId`): trae un juego y muestra nombre, fecha de lanzamiento y descripción completa.
+- **Buscar por rango de fechas** (`consultarFechaReleased`): usa el filtro `dates=inicio,fin` y lista los juegos lanzados en ese intervalo.
+- **Filtrar por Metacritic exacto** (`consultarRating`): pasa el mismo valor como mínimo y máximo (`metacritic=85,85`) para obtener solo los juegos con esa nota.
+- **Manejo de errores:**
+  - aviso si falta la API key (en la búsqueda por fechas y por rating) o un campo obligatorio;
+  - se comprueba `respuesta.ok` y si la respuesta trae contenido, así que un ID inexistente o una búsqueda vacía muestran un mensaje claro en rojo;
+  - si un dato no viene (por ejemplo, la descripción en los listados), se muestra un texto alternativo con `||` en lugar de `undefined`.
+
+## Evidencias
+
+| Validación sin API key | Búsqueda por fechas |
+| :---: | :---: |
+| ![Mensaje de error por falta de API key](docs/validacion-api-key.webp) | ![Resultados de la búsqueda por fechas](docs/busqueda-fechas.webp) |
+
+> La captura de resultados usa una respuesta simulada de la API (juegos reales de 2023 con sus fechas de lanzamiento) para no publicar una API key. La de validación es el comportamiento real sin clave.
+
+```mermaid
+sequenceDiagram
+    participant U as Usuario
+    participant P as Página (script.js)
+    participant R as API RAWG
+    U->>P: Escribe API key + filtros y pulsa buscar
+    P->>P: Valida campos obligatorios
+    alt Falta un dato
+        P-->>U: MostrarError("…")
+    else Datos completos
+        P->>R: fetch(/api/games?key=…&dates=… | metacritic=…)
+        R-->>P: JSON
+        alt respuesta.ok y con resultados
+            P-->>U: Tarjetas con nombre, fecha y detalle
+        else Error o sin resultados
+            P-->>U: Mensaje de error en rojo
+        end
+    end
+```
+
+## Instalación y uso
+
+1. Consigue una API key gratuita en [rawg.io/apidocs](https://rawg.io/apidocs).
+2. Clona el repositorio y abre la página:
+
+   ```bash
+   git clone https://github.com/Eidan210/Control-De-Apis-JS.git
+   cd Control-De-Apis-JS
+   ```
+
+   Abre `Consumo de apis/index.html` en el navegador (o con **Live Server**).
+3. Pega tu API key en el primer campo y usa cualquiera de los tres buscadores. Ejemplos: ID `3498`, fechas `2023-01-01` a `2023-12-31`, rating `85`.
+
+```text
+Consumo de apis/
+├── index.html   # Formulario con los tres buscadores
+├── script.js    # Peticiones a RAWG, render y errores
+└── styles.css
+```
+
+## Aprendizajes
+
+- **Programación asíncrona legible** con `async`/`await` en lugar de cadenas de `.then()`.
+- **Que una petición no lance error no significa que funcionó:** hay que revisar `respuesta.ok` y el contenido del JSON, no solo envolver el `fetch` en `try`/`catch`.
+- **Leer la documentación de una API** para aprovechar sus filtros, como el rango `metacritic=85,85` para pedir una nota exacta.
+- **Generar HTML desde datos** con template literals y `map()`, y proteger la interfaz de campos ausentes con valores por defecto.
+- **Siguiente paso identificado:** unificar el render repetido en `MostrarResultados()`, que ya está empezada en el código.
 
 ---
 
-## 🛠️ Lo que aprendí picando código (La parte técnica)
-
-Acá están los trucos y buenas prácticas que fui descubriendo mientras armaba el script:
-
-### 1. Manejar el tiempo con `Async / Await`
-En vez de liarme con mil promesas metiendo `.then()` por todos lados que se vuelve un laberinto, usé funciones `async` con `await`. El código se lee mucho más limpio, de arriba a abajo, como si fuera síncrono pero esperando las respuestas del servidor.
-
-### 2. Atajar errores antes de que explote la pantalla
-Para que la página no se cayera o se quedara congelada si ponía algo mal, metí todo adentro de bloques `try / catch`. También puse mis propias alertas:
-- **Que no falte la API Key:** Si intentas buscar sin tu clave, te frena para que no te tire el típico error `401`.
-- **Inputs vacíos:** Si le das al botón y no escribiste nada, te salta un aviso.
-- **Validar si `respuesta.ok`:** Si pones un ID que no existe (un error 404), el código se da cuenta y te avisa que ese juego no tiene contenido.
-
-### 3. Pintar el HTML desde JS con `.map()`
-Para mostrar los juegos en el navegador sin llenar el código de renglones pesados, usé Template Literals (las comillas invertidas ` `` `) junto con `.map()` y `.join("")`. Convierte el JSON que me da la API en cajas de HTML al toque y las mete en el contenedor `#JuegoMostrado`.
-
-### 4. Salvar los datos que vienen vacíos (El truco del `||`)
-Me di cuenta de que la API de RAWG es medio mañosa: si buscas por ID te da la descripción del juego, pero si buscas por lista de fechas esa descripción no viene. Para que la página no muestre un `undefined` horrible que arruine el diseño, usé el operador OR (`||`) para meter un texto de auxilio o un mensaje personalizado con carita triste `:(`.
-
----
-
-## 💻 Las funciones que armé
-
-El script me quedó dividido en estas funciones:
-
-* `consultarId()`: Se encarga de buscar un solo juego a fondo.
-* `consultarFechaReleased()`: Controla las búsquedas por años o meses.
-* `consultarRating()`: Filtra los juegos por su puntaje en Metacritic.
-* `MostrarError(mensaje)`: Borra lo que haya en pantalla y te tira el error en color rojo para que sepas qué pasó.
-* `MostrarResultados(datos)`: Una función que estoy armando para limpiar el código, así no repito tres veces la forma de dibujar el HTML y me queda mucho más profesional.
+Desarrollado por **Eidan Alexander Carreño** ([@Eidan210](https://github.com/Eidan210)) · Campuslands.
