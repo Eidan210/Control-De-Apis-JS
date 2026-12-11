@@ -32,6 +32,8 @@ Página web en **JavaScript** que consulta la API REST de [RAWG](https://rawg.io
 
 ![Búsqueda de juegos por rango de fechas](docs/busqueda-fechas.webp)
 
+<img src="docs/assets/flow.svg" alt="Formulario, petición a RAWG, validación y resultados" width="100%"/>
+
 ## El problema
 
 Mostrar datos de un servicio externo en una página exige esperar respuestas asíncronas, transformar JSON en HTML y no romperse cuando algo falla: falta la API key, un campo está vacío, un ID no existe o un dato no viene en la respuesta. Este proyecto practica todo eso contra una API real.
@@ -46,6 +48,11 @@ Mostrar datos de un servicio externo en una página exige esperar respuestas as�
 
 ## Funciones clave
 
+<img src="docs/assets/features.svg" alt="Por ID, por fechas, por Metacritic y con manejo de errores" width="100%"/>
+
+<details>
+<summary><b>Ver todas las funciones</b></summary>
+
 - **Buscar por ID o slug** (`consultarId`): trae un juego y muestra nombre, fecha de lanzamiento y descripción completa.
 - **Buscar por rango de fechas** (`consultarFechaReleased`): usa el filtro `dates=inicio,fin` y lista los juegos lanzados en ese intervalo.
 - **Filtrar por Metacritic exacto** (`consultarRating`): pasa el mismo valor como mínimo y máximo (`metacritic=85,85`) para obtener solo los juegos con esa nota.
@@ -53,6 +60,8 @@ Mostrar datos de un servicio externo en una página exige esperar respuestas as�
   - aviso si falta la API key (en la búsqueda por fechas y por rating) o un campo obligatorio;
   - se comprueba `respuesta.ok` y si la respuesta trae contenido, así que un ID inexistente o una búsqueda vacía muestran un mensaje claro en rojo;
   - si un dato no viene (por ejemplo, la descripción en los listados), se muestra un texto alternativo con `||` en lugar de `undefined`.
+
+</details>
 
 ## Evidencias
 
