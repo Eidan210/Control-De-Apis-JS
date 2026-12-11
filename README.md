@@ -1,13 +1,34 @@
-# Buscador de videojuegos — consumo de la API de RAWG
+<div align="center">
+
+<a href="https://eidan210.github.io/portafolio-junior/">
+  <img src="docs/assets/banner.svg" alt="Buscador de videojuegos" width="100%"/>
+</a>
+
+<br/>
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-6D28D9?style=for-the-badge&logo=javascript&logoColor=white)
+![Fetch API](https://img.shields.io/badge/Fetch-async%2Fawait-6D28D9?style=for-the-badge)
+![RAWG API](https://img.shields.io/badge/API-RAWG-6D28D9?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-6D28D9?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-6D28D9?style=for-the-badge&logo=css&logoColor=white)
+
+**Busca juegos en la API de RAWG sin recargar la página.**<br/>
+Por ID o nombre, por fechas de lanzamiento y por puntuación de Metacritic.
+
+[El problema](#el-problema) ·
+[Tecnologías](#tecnologías) ·
+[Funciones clave](#funciones-clave) ·
+[Evidencias](#evidencias) ·
+[Instalación y uso](#instalación-y-uso) ·
+[Aprendizajes](#aprendizajes)
+
+</div>
+
+---
+
+## Sobre el proyecto
 
 Página web en **JavaScript** que consulta la API REST de [RAWG](https://rawg.io/apidocs), una base de datos de videojuegos, y muestra los resultados de forma dinámica sin recargar la página. Busca por ID o nombre, por rango de fechas de lanzamiento y por puntuación de Metacritic, y controla los errores de la API y del usuario.
-
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Fetch API](https://img.shields.io/badge/Fetch-async%2Fawait-0A7EA4?style=flat-square)
-![RAWG API](https://img.shields.io/badge/API-RAWG-202020?style=flat-square)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
-![Último commit](https://img.shields.io/github/last-commit/Eidan210/Control-De-Apis-JS?style=flat-square&label=último%20commit)
 
 ![Búsqueda de juegos por rango de fechas](docs/busqueda-fechas.webp)
 
@@ -89,6 +110,7 @@ Consumo de apis/
 - **Generar HTML desde datos** con template literals y `map()`, y proteger la interfaz de campos ausentes con valores por defecto.
 - **Siguiente paso identificado:** unificar el render repetido en `MostrarResultados()`, que ya está empezada en el código.
 
----
-
-Desarrollado por **Eidan Alexander Carreño** ([@Eidan210](https://github.com/Eidan210)) · Campuslands.
+<div align="center">
+<br/>
+<sub>Desarrollado por <b>Eidan Alexander Carreño</b> (<a href="https://github.com/Eidan210">@Eidan210</a>) · Campuslands · <a href="https://eidan210.github.io/portafolio-junior/">Ver mi portafolio</a></sub>
+</div>
